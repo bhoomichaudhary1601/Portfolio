@@ -1,0 +1,97 @@
+/* ---------- Base ---------- */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:0.4s;
+}
+:root{
+  --bg:#f7f7f7;
+  --text:#222;
+  --primary:#ff4d6d;
+}
+body.dark{
+  --bg:#121212;
+  --text:#f7f7f7;
+  --primary:#ff8fab;
+}
+
+/* ---------- Navbar ---------- */
+header{position:fixed;width:100%;top:0;z-index:50;background:rgba(255,255,255,0.7);backdrop-filter:blur(8px);}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:15px 40px;}
+.logo{font-size:24px;font-weight:700;}
+.logo span{color:var(--primary);}
+.nav-links{list-style:none;display:flex;gap:25px;}
+.nav-links a{text-decoration:none;color:var(--text);font-weight:500;}
+.nav-links a:hover{color:var(--primary);}
+#theme-toggle{background:none;border:none;font-size:20px;cursor:pointer;}
+
+/* ---------- Hero ---------- */
+.hero{
+  height:100vh;
+  background:linear-gradient(135deg,#ff4d6d 0%,#ff8fab 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.overlay{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.2);
+}
+.hero-content{text-align:center;color:white;position:relative;z-index:5;}
+.profile-pic{
+  width:180px;height:180px;border-radius:50%;
+  border:4px solid #fff;object-fit:cover;margin-bottom:20px;
+  box-shadow:0 8px 15px rgba(0,0,0,0.4);
+}
+.intro{font-size:2.5rem;margin-bottom:10px;}
+.highlight{color:#ffe5ec;}
+.animated-text{
+  font-size:1.2rem;margin-bottom:25px;
+  animation:fadeIn 3s infinite alternate;
+}
+@keyframes fadeIn{
+  from{opacity:0.5;}to{opacity:1;}
+}
+.btn{
+  display:inline-block;padding:12px 25px;border-radius:30px;
+  background:var(--primary);color:#fff;text-decoration:none;
+  transition:0.3s;font-weight:600;
+}
+.btn:hover{background:#ff758f;}
+
+/* ---------- Sections ---------- */
+section{padding:100px 20px;text-align:center;}
+.section-title{font-size:2rem;color:var(--primary);margin-bottom:40px;}
+
+/* ---------- Glass Cards ---------- */
+.glass-container{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;max-width:1000px;margin:auto;
+}
+.glass-card{
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.3);
+  padding:30px;border-radius:20px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.glass-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* ---------- Contact ---------- */
+.form-box input, .form-box textarea{
+  width:100%;padding:12px;margin:8px 0;
+  border:none;border-radius:10px;
+  background:rgba(255,255,255,0.8);
+}
+.form-box button{margin-top:10px;}
+.contact-info a{color:var(--primary);text-decoration:none;}
+.contact-info a:hover{text-decoration:underline;}
+
+/* ---------- Footer ---------- */
+footer{padding:20px;background:rgba(0,0,0,0.05);}
